@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Météo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; max-width: 420px; margin: 3rem auto; padding: 0 1rem; }
+    h1 { color: #22d3ee; }
+    form { display: flex; gap: .5rem; }
+    input { flex: 1; padding: .5rem; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: inherit; }
+    button { padding: .5rem .8rem; border: 0; border-radius: 6px; background: #22d3ee; color: #0f172a; cursor: pointer; }
+    #resultat { margin-top: 1.5rem; font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+  <h1>Météo</h1>
+  <form id="form">
+    <input id="ville" placeholder="Ville (ex : Paris)" aria-label="Ville" required>
+    <button type="submit">Voir</button>
+  </form>
+  <p id="resultat"></p>
+  <script>
+    document.getElementById('form').addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const ville = document.getElementById('ville').value
+      const sortie = document.getElementById('resultat')
+      const r = await fetch('/api/meteo?ville=' + encodeURIComponent(ville))
+      const d = await r.json()
+      sortie.textContent = r.ok
+        ? `${d.ville} (${d.pays}) : ${d.temperature} °C, vent ${d.vent} km/h`
+        : d.erreur
+    })
+  </script>
+</body>
+</html>
