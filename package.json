@@ -1,0 +1,16 @@
+{
+  "name": "meteo-express",
+  "version": "1.0.0",
+  "description": "API météo simple avec Express et Open-Meteo",
+  "main": "src/app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
